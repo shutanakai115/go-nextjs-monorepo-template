@@ -1,0 +1,20 @@
+{
+  "name": "go-nextjs-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"@myapp/*\" dev",
+    "dev:web": "pnpm --filter @myapp/web dev",
+    "dev:api": "cd apps/api && go run .",
+    "build": "pnpm -r build",
+    "build:web": "pnpm --filter @myapp/web build",
+    "build:api": "cd apps/api && go build -o bin/api .",
+    "lint": "pnpm -r lint",
+    "format": "pnpm -r format",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  }
+}
